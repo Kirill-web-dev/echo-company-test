@@ -1,35 +1,20 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import Sidebar from "@/components/Sidebar";
+import { NativeTabs, Icon, Label } from "expo-router/unstable-native-tabs";
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
+export default function TabsLayout() {
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
-    </Tabs>
+    <>
+      <Sidebar />
+      <NativeTabs backgroundColor={"white"} tintColor={"blue"} indicatorColor={"#0000ff20"}>
+        <NativeTabs.Trigger name="map">
+          <Label>Карта</Label>
+          <Icon drawable="ic_dialog_map" />
+        </NativeTabs.Trigger>
+        <NativeTabs.Trigger name="profile">
+          <Label>Профиль</Label>
+          <Icon androidSrc={require("../../assets/icons/account_circle.svg")} />
+        </NativeTabs.Trigger>
+      </NativeTabs>
+    </>
   );
 }
